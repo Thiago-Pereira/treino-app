@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Meu Plano de Treino & Cardio</title>
+  
+  <!-- Configurações PWA e iOS Web App -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Treino">
+  <meta name="theme-color" content="#0f172a">
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-sub: #334155;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --accent: #22c55e;
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 90px;
+      padding-top: env(safe-area-inset-top);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      padding: 20px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    /* Navegação por abas */
+    .tabs-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .tabs-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--card-sub);
+      color: var(--text-muted);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #0f172a;
+    }
+
+    /* Container Principal */
+    main {
+      padding: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .card-subtitle {
+      font-size: 0.8rem;
+      color: var(--primary);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .tag-time {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--accent);
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Exercícios */
+    .exercise-item {
+      background: var(--card-sub);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .exercise-item.biset {
+      border-left-color: #ec4899;
+      background: linear-gradient(90deg, rgba(236, 72, 153, 0.1) 0%, var(--card-sub) 100%);
+    }
+
+    .exercise-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .exercise-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .exercise-sets {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(15, 23, 42, 0.6);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .exercise-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .exercise-tips {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.4);
+      padding: 6px 10px;
+      border-radius: 6px;
+      border-left: 2px solid var(--warning);
+      margin-top: 4px;
+    }
+
+    /* Checkboxes de Séries */
+    .sets-tracker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .set-check-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .set-bubble {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s;
+    }
+
+    .set-bubble.done {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0f172a;
+    }
+
+    /* Timer Flutuante */
+    .timer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #090d16;
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 200;
+    }
+
+    .timer-display {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-timer {
+      background: var(--card-sub);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-timer.primary {
+      background: var(--primary);
+      color: #0f172a;
+    }
+
+    /* Cronograma Tabela */
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    .schedule-table th, .schedule-table td {
+      padding: 10px;
+      font-size: 0.85rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .schedule-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .highlight-day {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .pill-rest {
+      color: #64748b;
+      font-size: 0.75rem;
+    }
+
+    .pill-cardio {
+      color: #38bdf8;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .pill-train {
+      color: #22c55e;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    /* Timeline Cardio */
+    .timeline-step {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 16px;
+    }
+
+    .timeline-step::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 4px;
+      bottom: -16px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-step:last-child::before {
+      display: none;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 0;
+      top: 4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--bg);
+    }
+
+    .timeline-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--card-sub);
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <h1>⚡ Treino & Cardio</h1>
+      <span class="badge">Retorno Gradual</span>
+    </div>
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="openTab('cronograma')">📅 Cronograma</button>
+      <button class="tab-btn" onclick="openTab('treinoA')">🏋️ Treino A</button>
+      <button class="tab-btn" onclick="openTab('treinoB')">🦵 Treino B</button>
+      <button class="tab-btn" onclick="openTab('treinoC')">🔥 Treino C</button>
+      <button class="tab-btn" onclick="openTab('cardio')">🏃 Cardio</button>
+      <button class="tab-btn" onclick="openTab('dicas')">💡 Dicas</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ABA: CRONOGRAMA -->
+    <div id="cronograma" class="tab-content active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Sua Rotina Semanal</div>
+            <div class="card-subtitle">3x Musculação (45 min) + 2x Cardio</div>
+          </div>
+        </div>
+
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Dia</th>
+              <th>Atividade</th>
+              <th>Duração</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="highlight-day">Segunda</td>
+              <td><span class="pill-train">🏋️ Treino A (Superiores)</span></td>
+              <td>45 min</td>
+            </tr>
+            <tr>
+              <td class="highlight-day">Terça</td>
+              <td><span class="pill-cardio">🏃 Cardio 1 (Caminhada/Trote)</span></td>
+              <td>30-35 min</td>
+            </tr>
+            <tr>
+              <td class="highlight-day">Quarta</td>
+              <td><span class="pill-train">🦵 Treino B (Inferiores + Core)</span></td>
+              <td>45 min</td>
+            </tr>
+            <tr>
+              <td style="color: var(--text-muted);">Quinta</td>
+              <td><span class="pill-rest">😴 Descanso Total</span></td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td class="highlight-day">Sexta</td>
+              <td><span class="pill-train">🔥 Treino C (Full Body / Ombros)</span></td>
+              <td>45 min</td>
+            </tr>
+            <tr>
+              <td class="highlight-day">Sábado</td>
+              <td><span class="pill-cardio">🚴 Cardio 2 (Livre / Ar Livre)</span></td>
+              <td>35-40 min</td>
+            </tr>
+            <tr>
+              <td style="color: var(--text-muted);">Domingo</td>
+              <td><span class="pill-rest">😴 Descanso Total</span></td>
+              <td>-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom: 8px;">🎯 Metas para este primeiro mês</div>
+        <ul style="font-size: 0.85rem; color: #cbd5e1; padding-left: 18px; line-height: 1.6;">
+          <li>Frequência acima de peso: o objetivo é não faltar aos 3 dias de musculação.</li>
+          <li>Descanso de 60 a 90 segundos entre séries para fechar em menos de 50 minutos.</li>
+          <li>Cardio feito em dias separados evita a pressa pós-treino.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ABA: TREINO A -->
+    <div id="treinoA" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Treino A — Superiores</div>
+            <div class="card-subtitle">Peito, Costas, Ombros & Braços</div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span class="tag-time">~45 min</span>
+            <button class="reset-btn" onclick="resetCheckboxes('treinoA')">Resetar</button>
+          </div>
+        </div>
+
+        <!-- Ex 1 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">1. Supino Reto (Halteres ou Máquina)</span>
+            <span class="exercise-sets">3 x 10 a 12</span>
+          </div>
+          <div class="exercise-desc">Trabalha peitoral e tríceps. Desça controlado até a linha média do peito e empurre.</div>
+          <div class="exercise-tips">💡 Mantenha as escápulas coladas no banco e cotovelos a ~45° do corpo.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+        <!-- Ex 2 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">2. Puxada Alta na Polia (Lat Pulldown)</span>
+            <span class="exercise-sets">3 x 10 a 12</span>
+          </div>
+          <div class="exercise-desc">Trabalha dorsais e postura. Puxe em direção à parte alta do peito levando cotovelos para baixo.</div>
+          <div class="exercise-tips">💡 Não incline demais as costas para trás; puxe com as costas, não só com os braços.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+        <!-- Ex 3 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">3. Desenvolvimento com Halteres</span>
+            <span class="exercise-sets">3 x 12</span>
+          </div>
+          <div class="exercise-desc">Foco em ombros. Sentado, empurre os halteres para cima e retorne até a altura das orelhas.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+        <!-- Ex 4 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">4. Remada na Máquina ou Polia</span>
+            <span class="exercise-sets">3 x 10 a 12</span>
+          </div>
+          <div class="exercise-desc">Costas e estabilização. Puxe aproximando as escápulas no final.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+        <!-- Ex 5 Bi-set -->
+        <div class="exercise-item biset">
+          <div class="exercise-header">
+            <span class="exercise-name">5. 🔥 BI-SET: Rosca Direta + Tríceps Corda</span>
+            <span class="exercise-sets">3 x 12 cada</span>
+          </div>
+          <div class="exercise-desc"><strong>Como fazer:</strong> Faça 12 reps de Rosca Direta (bíceps) ➔ Imediatamente faça 12 reps de Tríceps Corda ➔ Descanse 60-90s.</div>
+          <div class="exercise-tips">💡 Economiza tempo mantendo o estímulo perfeito nos braços.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Ciclos:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ABA: TREINO B -->
+    <div id="treinoB" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Treino B — Pernas & Abdômen</div>
+            <div class="card-subtitle">Membros Inferiores & Core</div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span class="tag-time">~45 min</span>
+            <button class="reset-btn" onclick="resetCheckboxes('treinoB')">Resetar</button>
+          </div>
+        </div>
+
+        <!-- Ex 1 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">1. Leg Press 45°</span>
+            <span class="exercise-sets">3 x 10 a 12</span>
+          </div>
+          <div class="exercise-desc">Coxas completas e glúteos. Pés na largura dos ombros, desça até 90° e empurre pelos calcanhares.</div>
+          <div class="exercise-tips">💡 Nunca estenda/trave totalmente os joelhos no final da subida.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+        <!-- Ex 2 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">2. Cadeira Extensora</span>
+            <span class="exercise-sets">3 x 12</span>
+          </div>
+          <div class="exercise-desc">Isolamento da frente da coxa (quadríceps). Suba firme e desça controlando.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+        <!-- Ex 3 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">3. Mesa Flexora</span>
+            <span class="exercise-sets">3 x 12</span>
+          </div>
+          <div class="exercise-desc">Parte de trás da coxa (posteriores). Puxe o rolo em direção ao glúteo.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+        <!-- Ex 4 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">4. Elevação de Panturrilha (Máquina ou Degrau)</span>
+            <span class="exercise-sets">3 x 15</span>
+          </div>
+          <div class="exercise-desc">Suba na ponta dos pés, segure 1 segundo no topo e desça alongando.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+        <!-- Ex 5 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">5. Prancha Abdominal</span>
+            <span class="exercise-sets">3 x 30 a 45s</span>
+          </div>
+          <div class="exercise-desc">Corpo alinhado em linha reta apoiado nos antebraços e pontas dos pés. Contraia o abdômen.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ABA: TREINO C -->
+    <div id="treinoC" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Treino C — Full Body & Postura</div>
+            <div class="card-subtitle">Estímulo Geral de Fim de Semana</div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span class="tag-time">~45 min</span>
+            <button class="reset-btn" onclick="resetCheckboxes('treinoC')">Resetar</button>
+          </div>
+        </div>
+
+        <!-- Ex 1 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">1. Supino Inclinado com Halteres</span>
+            <span class="exercise-sets">3 x 10 a 12</span>
+          </div>
+          <div class="exercise-desc">Banco a 30° ou 45°. Foca na porção superior do peito e ombros.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+        <!-- Ex 2 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">2. Remada Baixa na Polia (Triângulo)</span>
+            <span class="exercise-sets">3 x 10 a 12</span>
+          </div>
+          <div class="exercise-desc">Puxe o triângulo contra o umbigo mantendo a coluna ereta.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+        <!-- Ex 3 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">3. Elevação Lateral com Halteres</span>
+            <span class="exercise-sets">3 x 12 a 15</span>
+          </div>
+          <div class="exercise-desc">Levante os braços até a altura dos ombros. Dá largura e definição aos ombros.</div>
+          <div class="exercise-tips">💡 Cotovelos levemente flexionados, não use cargas pesadas demais que façam você roubar com o tronco.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+        <!-- Ex 4 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">4. Elevação Pélvica (ou Stiff leve)</span>
+            <span class="exercise-sets">3 x 10 a 12</span>
+          </div>
+          <div class="exercise-desc">Fortalece glúteos e protege a coluna lombar. Eleve o quadril contraindo no topo.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+        <!-- Ex 5 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">5. Abdominal Infra (no colchonete)</span>
+            <span class="exercise-sets">3 x 15</span>
+          </div>
+          <div class="exercise-desc">Mãos sob o quadril para apoio. Flexione e estenda os joelhos/pernas sem tocar o chão.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ABA: CARDIO -->
+    <div id="cardio" class="tab-content">
+      <div class="card">
+        <div class="card-title">🏃 Guia Prático de Cardio (Sem Sofrimento)</div>
+        <div class="card-subtitle" style="margin-bottom: 12px;">Para quem não tem o hábito de correr</div>
+        <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 16px;">
+          Não tente correr direto no primeiro dia. Faça a progressão abaixo na esteira ou na rua em dias alternados (Terça e Sábado):
+        </p>
+
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="timeline-title">Semanas 1 e 2: Base Aeróbica</div>
+          <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
+            • 5 min: Aquecimento (caminhada moderada ~5.0 km/h)<br>
+            • <strong>20 a 25 min: Caminhada rápida contínua (~5.8 a 6.3 km/h)</strong><br>
+            • 5 min: Desaquecimento lento
+          </div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="timeline-dot"></div>
+          <div class="timeline-title">Semanas 3 e 4: Introdução ao Trote</div>
+          <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
+            • 5 min: Caminhada leve<br>
+            • <strong>Bloco Intervalado (Repita 5x a 6x):</strong><br>
+            &nbsp;&nbsp;🏃 1 min de Trote leve (~7.0 a 7.5 km/h)<br>
+            &nbsp;&nbsp;🚶 2 min de Caminhada rápida para respirar (~5.8 km/h)<br>
+            • 5 min: Caminhada final
+          </div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="timeline-dot" style="background: var(--accent);"></div>
+          <div class="timeline-title">Mês 2+: Corrida Leve Contínua</div>
+          <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
+            Aumentar progressivamente o tempo de trote contínuo (ex: 2 min trote x 1 min caminhada) até conseguir trotar 20 min direto.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom: 6px;">💡 Dica do Teste da Fala</div>
+        <p style="font-size: 0.82rem; color: #cbd5e1; line-height: 1.4;">
+          Na <strong>caminhada rápida</strong>, você deve conseguir falar frases completas, mas com a respiração mais acelerada. No <strong>trote leve</strong>, você só consegue falar 2 a 3 palavras por vez. Se não conseguir falar nada, diminua o ritmo!
+        </p>
+      </div>
+    </div>
+
+    <!-- ABA: DICAS -->
+    <div id="dicas" class="tab-content">
+      <div class="card">
+        <div class="card-title" style="margin-bottom: 10px;">🔑 Regras para o Sucesso</div>
+
+        <div style="margin-bottom: 12px;">
+          <strong style="color: var(--primary); font-size: 0.9rem;">1. Carga nas 2 primeiras semanas:</strong>
+          <p style="font-size: 0.82rem; color: #cbd5e1;">Coloque um peso onde você sinta o músculo trabalhar, mas que termine a série com a sensação de que conseguiria fazer mais 2 ou 3 repetições. Evite treinar até a falha agora para não ficar travado de dor.</p>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <strong style="color: var(--primary); font-size: 0.9rem;">2. Como fazer o Bi-set (Treino A):</strong>
+          <p style="font-size: 0.82rem; color: #cbd5e1;">Faça a Rosca Direta de pé ou na polia e logo em seguida (sem descansar) faça o Tríceps Corda. Descanse 60 a 90 segundos só depois de terminar os dois.</p>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <strong style="color: var(--primary); font-size: 0.9rem;">3. Se perder um dia:</strong>
+          <p style="font-size: 0.82rem; color: #cbd5e1;">Não tente fazer 2 treinos no mesmo dia. Se perdeu a segunda, faça na terça e empurre a sequência. O importante é somar 3 treinos na semana.</p>
+        </div>
+
+        <div>
+          <strong style="color: var(--primary); font-size: 0.9rem;">4. Hidratação:</strong>
+          <p style="font-size: 0.82rem; color: #cbd5e1;">Leve uma garrafinha de água de 500ml e beba pequenos goles entre as séries.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- BARRA DE CRONÔMETRO FLUTUANTE -->
+  <div class="timer-bar">
+    <div>
+      <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Descanso</div>
+      <div class="timer-display" id="timer">01:00</div>
+    </div>
+    <div class="timer-controls">
+      <button class="btn-timer" onclick="setTimer(60)">60s</button>
+      <button class="btn-timer" onclick="setTimer(90)">90s</button>
+      <button class="btn-timer primary" id="timerToggle" onclick="toggleTimer()">Iniciar</button>
+    </div>
+  </div>
+
+  <script>
+    // Gerenciador de Abas
+    function openTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      const target = document.getElementById(tabId);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      event.currentTarget.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Marcação de Séries Concluídas (com persistência no localStorage)
+    function toggleSet(element) {
+      element.classList.toggle('done');
+      saveState();
+      
+      // Se marcou como concluído, dispara o timer de 60s automaticamente
+      if (element.classList.contains('done')) {
+        setTimer(60);
+        startTimer();
+      }
+    }
+
+    function resetCheckboxes(containerId) {
+      const container = document.getElementById(containerId);
+      if (container) {
+        container.querySelectorAll('.set-bubble').forEach(b => b.classList.remove('done'));
+        saveState();
+      }
+    }
+
+    function saveState() {
+      const states = [];
+      document.querySelectorAll('.set-bubble').forEach((b, index) => {
+        states.push(b.classList.contains('done'));
+      });
+      localStorage.setItem('workout_sets_state', JSON.stringify(states));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem('workout_sets_state');
+      if (saved) {
+        try {
+          const states = JSON.parse(saved);
+          document.querySelectorAll('.set-bubble').forEach((b, index) => {
+            if (states[index]) b.classList.add('done');
+          });
+        } catch(e) {}
+      }
+    }
+
+    // Cronômetro de Descanso
+    let timeLeft = 60;
+    let timerInterval = null;
+    let isRunning = false;
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timeLeft / 60);
+      const secs = timeLeft % 60;
+      document.getElementById('timer').textContent = 
+        `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function setTimer(seconds) {
+      pauseTimer();
+      timeLeft = seconds;
+      updateTimerDisplay();
+    }
+
+    function toggleTimer() {
+      if (isRunning) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    }
+
+    function startTimer() {
+      if (isRunning) return;
+      isRunning = true;
+      document.getElementById('timerToggle').textContent = "Pausar";
+      document.getElementById('timerToggle').style.background = "var(--warning)";
+
+      timerInterval = setInterval(() => {
+        if (timeLeft > 0) {
+          timeLeft--;
+          updateTimerDisplay();
+        } else {
+          pauseTimer();
+          alertSound();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      document.getElementById('timerToggle').textContent = "Iniciar";
+      document.getElementById('timerToggle').style.background = "var(--primary)";
+    }
+
+    function alertSound() {
+      if ('vibrate' in navigator) {
+        navigator.vibrate([200, 100, 200]);
+      }
+      document.getElementById('timer').textContent = "PRONTO!";
+      setTimeout(() => {
+        setTimer(60);
+      }, 2500);
+    }
+
+    window.addEventListener('DOMContentLoaded', loadState);
+  </script>
+</body>
+</html>
