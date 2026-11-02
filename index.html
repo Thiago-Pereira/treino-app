@@ -907,8 +907,9 @@
       }
     }
 
-    // Cronômetro de Descanso
+    // Cronômetro de Descanso (Baseado em timestamp real para não travar com tela bloqueada/em segundo plano)
     let timeLeft = 60;
+    let endTime = null;
     let timerInterval = null;
     let isRunning = false;
 
@@ -933,39 +934,72 @@
       }
     }
 
+    function tick() {
+      if (!isRunning || !endTime) return;
+      const now = Date.now();
+      const diff = Math.ceil((endTime - now) / 1000);
+      if (diff > 0) {
+        timeLeft = diff;
+        updateTimerDisplay();
+      } else {
+        timeLeft = 0;
+        updateTimerDisplay();
+        pauseTimer();
+        alertSound();
+      }
+    }
+
     function startTimer() {
       if (isRunning) return;
       isRunning = true;
+      endTime = Date.now() + timeLeft * 1000;
       document.getElementById('timerToggle').textContent = "Pausar";
       document.getElementById('timerToggle').style.background = "var(--warning)";
 
-      timerInterval = setInterval(() => {
-        if (timeLeft > 0) {
-          timeLeft--;
-          updateTimerDisplay();
-        } else {
-          pauseTimer();
-          alertSound();
-        }
-      }, 1000);
+      timerInterval = setInterval(tick, 250);
     }
 
     function pauseTimer() {
       isRunning = false;
+      endTime = null;
       clearInterval(timerInterval);
       document.getElementById('timerToggle').textContent = "Iniciar";
       document.getElementById('timerToggle').style.background = "var(--primary)";
+    }
+
+    function playBeep() {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.3);
+      } catch (e) {}
     }
 
     function alertSound() {
       if ('vibrate' in navigator) {
         navigator.vibrate([200, 100, 200]);
       }
+      playBeep();
       document.getElementById('timer').textContent = "PRONTO!";
       setTimeout(() => {
         setTimer(60);
       }, 2500);
     }
+
+    // Sincroniza imediatamente quando a tela é desbloqueada ou volta ao app
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && isRunning) {
+        tick();
+      }
+    });
 
     window.addEventListener('DOMContentLoaded', loadState);
   </script>
