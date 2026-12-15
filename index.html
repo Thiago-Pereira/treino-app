@@ -399,13 +399,14 @@
   <header>
     <div class="header-top">
       <h1>⚡ Treino & Cardio</h1>
-      <span class="badge">Retorno Gradual</span>
+      <span class="badge">Ciclo de Hipertrofia</span>
     </div>
     <div class="tabs-nav">
       <button class="tab-btn active" onclick="openTab('cronograma')">📅 Cronograma</button>
       <button class="tab-btn" onclick="openTab('treinoA')">🏋️ Treino A</button>
       <button class="tab-btn" onclick="openTab('treinoB')">🦵 Treino B</button>
       <button class="tab-btn" onclick="openTab('treinoC')">🔥 Treino C</button>
+      <button class="tab-btn" onclick="openTab('treinoD')">💪 Treino D</button>
       <button class="tab-btn" onclick="openTab('cardio')">🏃 Cardio</button>
       <button class="tab-btn" onclick="openTab('dicas')">💡 Dicas</button>
     </div>
@@ -419,7 +420,7 @@
         <div class="card-header">
           <div>
             <div class="card-title">Sua Rotina Semanal</div>
-            <div class="card-subtitle">3x Musculação (45 min) + 2x Cardio</div>
+            <div class="card-subtitle">4x Musculação (~60 min) + 1x Cardio</div>
           </div>
         </div>
 
@@ -434,18 +435,18 @@
           <tbody>
             <tr>
               <td class="highlight-day">Segunda</td>
-              <td><span class="pill-train">🏋️ Treino A (Superiores)</span></td>
-              <td>45 min</td>
+              <td><span class="pill-train">🏋️ Treino A (Peito & Tríceps)</span></td>
+              <td>~60 min</td>
             </tr>
             <tr>
               <td class="highlight-day">Terça</td>
-              <td><span class="pill-cardio">🏃 Cardio 1 (Caminhada/Trote)</span></td>
-              <td>30-35 min</td>
+              <td><span class="pill-train">🏋️ Treino B (Costas & Bíceps)</span></td>
+              <td>~60 min</td>
             </tr>
             <tr>
               <td class="highlight-day">Quarta</td>
-              <td><span class="pill-train">🦵 Treino B (Inferiores + Core)</span></td>
-              <td>45 min</td>
+              <td><span class="pill-cardio">🏃 Cardio (Trote/Caminhada)</span></td>
+              <td>20-30 min</td>
             </tr>
             <tr>
               <td style="color: var(--text-muted);">Quinta</td>
@@ -454,13 +455,13 @@
             </tr>
             <tr>
               <td class="highlight-day">Sexta</td>
-              <td><span class="pill-train">🔥 Treino C (Full Body / Ombros)</span></td>
-              <td>45 min</td>
+              <td><span class="pill-train">🦵 Treino C (Pernas & Abdômen)</span></td>
+              <td>~60 min</td>
             </tr>
             <tr>
               <td class="highlight-day">Sábado</td>
-              <td><span class="pill-cardio">🚴 Cardio 2 (Livre / Ar Livre)</span></td>
-              <td>35-40 min</td>
+              <td><span class="pill-train">💪 Treino D (Ombros & Trapézio)</span></td>
+              <td>~60 min</td>
             </tr>
             <tr>
               <td style="color: var(--text-muted);">Domingo</td>
@@ -472,11 +473,12 @@
       </div>
 
       <div class="card">
-        <div class="card-title" style="margin-bottom: 8px;">🎯 Metas para este primeiro mês</div>
+        <div class="card-title" style="margin-bottom: 8px;">🎯 Metas deste ciclo</div>
         <ul style="font-size: 0.85rem; color: #cbd5e1; padding-left: 18px; line-height: 1.6;">
-          <li>Frequência acima de peso: o objetivo é não faltar aos 3 dias de musculação.</li>
-          <li>Descanso de 60 a 90 segundos entre séries para fechar em menos de 50 minutos.</li>
-          <li>Cardio feito em dias separados evita a pressa pós-treino.</li>
+          <li>Frequência: faça os 4 treinos de musculação na semana.</li>
+          <li>Descanso de 60 a 90 segundos entre séries.</li>
+          <li>Aumente a carga quando completar todas as séries com boa técnica e as repetições planejadas.</li>
+          <li>Cardio sempre em dia separado da musculação (quarta).</li>
         </ul>
       </div>
     </div>
@@ -486,11 +488,11 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">Treino A — Superiores</div>
-            <div class="card-subtitle">Peito, Costas, Ombros & Braços</div>
+            <div class="card-title">Treino A — Peito & Tríceps</div>
+            <div class="card-subtitle">Empurrar: peitoral, tríceps</div>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
-            <span class="tag-time">~45 min</span>
+            <span class="tag-time">~60 min</span>
             <button class="reset-btn" onclick="resetCheckboxes('treinoA')">Resetar</button>
           </div>
         </div>
@@ -498,27 +500,27 @@
         <!-- Ex 1 -->
         <div class="exercise-item">
           <div class="exercise-header">
-            <span class="exercise-name">1. Supino Reto (Halteres ou Máquina)</span>
-            <span class="exercise-sets">3 x 10 a 12</span>
+            <span class="exercise-name">1. Supino Reto com Halteres</span>
+            <span class="exercise-sets">4 x 8 a 10</span>
           </div>
-          <div class="exercise-desc">Trabalha peitoral e tríceps. Desça controlado até a linha média do peito e empurre.</div>
-          <div class="exercise-tips">💡 Mantenha as escápulas coladas no banco e cotovelos a ~45° do corpo.</div>
+          <div class="exercise-desc">Exercício principal do peito. Desça os halteres até a linha do peito e empurre para cima.</div>
+          <div class="exercise-tips">💡 Escápulas coladas no banco e cotovelos a ~45° do corpo.</div>
           <div class="sets-tracker">
             <span class="set-check-label">Séries:</span>
             <div class="set-bubble" onclick="toggleSet(this)">1</div>
             <div class="set-bubble" onclick="toggleSet(this)">2</div>
             <div class="set-bubble" onclick="toggleSet(this)">3</div>
+            <div class="set-bubble" onclick="toggleSet(this)">4</div>
           </div>
         </div>
 
         <!-- Ex 2 -->
         <div class="exercise-item">
           <div class="exercise-header">
-            <span class="exercise-name">2. Puxada Alta na Polia (Lat Pulldown)</span>
+            <span class="exercise-name">2. Supino Inclinado na Máquina</span>
             <span class="exercise-sets">3 x 10 a 12</span>
           </div>
-          <div class="exercise-desc">Trabalha dorsais e postura. Puxe em direção à parte alta do peito levando cotovelos para baixo.</div>
-          <div class="exercise-tips">💡 Não incline demais as costas para trás; puxe com as costas, não só com os braços.</div>
+          <div class="exercise-desc">Foca na parte de cima do peito.</div>
           <div class="sets-tracker">
             <span class="set-check-label">Séries:</span>
             <div class="set-bubble" onclick="toggleSet(this)">1</div>
@@ -530,10 +532,10 @@
         <!-- Ex 3 -->
         <div class="exercise-item">
           <div class="exercise-header">
-            <span class="exercise-name">3. Desenvolvimento com Halteres</span>
+            <span class="exercise-name">3. Crucifixo na Máquina (Peck Deck)</span>
             <span class="exercise-sets">3 x 12</span>
           </div>
-          <div class="exercise-desc">Foco em ombros. Sentado, empurre os halteres para cima e retorne até a altura das orelhas.</div>
+          <div class="exercise-desc">Isolamento do peitoral. Aproxime os braços à frente do peito sem travar os cotovelos.</div>
           <div class="sets-tracker">
             <span class="set-check-label">Séries:</span>
             <div class="set-bubble" onclick="toggleSet(this)">1</div>
@@ -545,10 +547,10 @@
         <!-- Ex 4 -->
         <div class="exercise-item">
           <div class="exercise-header">
-            <span class="exercise-name">4. Remada na Máquina ou Polia</span>
+            <span class="exercise-name">4. Tríceps Corda na Polia</span>
             <span class="exercise-sets">3 x 10 a 12</span>
           </div>
-          <div class="exercise-desc">Costas e estabilização. Puxe aproximando as escápulas no final.</div>
+          <div class="exercise-desc">Cotovelos fixos ao lado do corpo. Estenda os braços e abra a corda no final.</div>
           <div class="sets-tracker">
             <span class="set-check-label">Séries:</span>
             <div class="set-bubble" onclick="toggleSet(this)">1</div>
@@ -557,16 +559,16 @@
           </div>
         </div>
 
-        <!-- Ex 5 Bi-set -->
-        <div class="exercise-item biset">
+        <!-- Ex 5 -->
+        <div class="exercise-item">
           <div class="exercise-header">
-            <span class="exercise-name">5. 🔥 BI-SET: Rosca Direta + Tríceps Corda</span>
-            <span class="exercise-sets">3 x 12 cada</span>
+            <span class="exercise-name">5. Tríceps Testa com Barra W</span>
+            <span class="exercise-sets">3 x 10 a 12</span>
           </div>
-          <div class="exercise-desc"><strong>Como fazer:</strong> Faça 12 reps de Rosca Direta (bíceps) ➔ Imediatamente faça 12 reps de Tríceps Corda ➔ Descanse 60-90s.</div>
-          <div class="exercise-tips">💡 Economiza tempo mantendo o estímulo perfeito nos braços.</div>
+          <div class="exercise-desc">Deitado no banco, flexione só os cotovelos levando a barra em direção à testa.</div>
+          <div class="exercise-tips">💡 Cotovelos apontando para o teto, sem abrir para os lados.</div>
           <div class="sets-tracker">
-            <span class="set-check-label">Ciclos:</span>
+            <span class="set-check-label">Séries:</span>
             <div class="set-bubble" onclick="toggleSet(this)">1</div>
             <div class="set-bubble" onclick="toggleSet(this)">2</div>
             <div class="set-bubble" onclick="toggleSet(this)">3</div>
@@ -581,11 +583,11 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">Treino B — Pernas & Abdômen</div>
-            <div class="card-subtitle">Membros Inferiores & Core</div>
+            <div class="card-title">Treino B — Costas & Bíceps</div>
+            <div class="card-subtitle">Puxar: dorsais, romboides, bíceps</div>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
-            <span class="tag-time">~45 min</span>
+            <span class="tag-time">~60 min</span>
             <button class="reset-btn" onclick="resetCheckboxes('treinoB')">Resetar</button>
           </div>
         </div>
@@ -593,41 +595,43 @@
         <!-- Ex 1 -->
         <div class="exercise-item">
           <div class="exercise-header">
-            <span class="exercise-name">1. Leg Press 45°</span>
-            <span class="exercise-sets">3 x 10 a 12</span>
+            <span class="exercise-name">1. Puxada Frente na Polia</span>
+            <span class="exercise-sets">4 x 10</span>
           </div>
-          <div class="exercise-desc">Coxas completas e glúteos. Pés na largura dos ombros, desça até 90° e empurre pelos calcanhares.</div>
-          <div class="exercise-tips">💡 Nunca estenda/trave totalmente os joelhos no final da subida.</div>
+          <div class="exercise-desc">Principal exercício de largura das costas. Puxe a barra até a parte alta do peito, levando os cotovelos para baixo.</div>
+          <div class="exercise-tips">💡 Não incline demais o tronco para trás; puxe com as costas, não só com os braços.</div>
           <div class="sets-tracker">
             <span class="set-check-label">Séries:</span>
             <div class="set-bubble" onclick="toggleSet(this)">1</div>
             <div class="set-bubble" onclick="toggleSet(this)">2</div>
             <div class="set-bubble" onclick="toggleSet(this)">3</div>
+            <div class="set-bubble" onclick="toggleSet(this)">4</div>
           </div>
         </div>
 
         <!-- Ex 2 -->
         <div class="exercise-item">
           <div class="exercise-header">
-            <span class="exercise-name">2. Cadeira Extensora</span>
-            <span class="exercise-sets">3 x 12</span>
+            <span class="exercise-name">2. Remada Baixa na Máquina</span>
+            <span class="exercise-sets">4 x 8 a 10</span>
           </div>
-          <div class="exercise-desc">Isolamento da frente da coxa (quadríceps). Suba firme e desça controlando.</div>
+          <div class="exercise-desc">Espessura das costas. Puxe aproximando as escápulas no final do movimento.</div>
           <div class="sets-tracker">
             <span class="set-check-label">Séries:</span>
             <div class="set-bubble" onclick="toggleSet(this)">1</div>
             <div class="set-bubble" onclick="toggleSet(this)">2</div>
             <div class="set-bubble" onclick="toggleSet(this)">3</div>
+            <div class="set-bubble" onclick="toggleSet(this)">4</div>
           </div>
         </div>
 
         <!-- Ex 3 -->
         <div class="exercise-item">
           <div class="exercise-header">
-            <span class="exercise-name">3. Mesa Flexora</span>
-            <span class="exercise-sets">3 x 12</span>
+            <span class="exercise-name">3. Remada Unilateral com Halter</span>
+            <span class="exercise-sets">3 x 10 cada lado</span>
           </div>
-          <div class="exercise-desc">Parte de trás da coxa (posteriores). Puxe o rolo em direção ao glúteo.</div>
+          <div class="exercise-desc">Apoie um joelho e uma mão no banco. Puxe o halter em direção ao quadril.</div>
           <div class="sets-tracker">
             <span class="set-check-label">Séries:</span>
             <div class="set-bubble" onclick="toggleSet(this)">1</div>
@@ -639,10 +643,10 @@
         <!-- Ex 4 -->
         <div class="exercise-item">
           <div class="exercise-header">
-            <span class="exercise-name">4. Elevação de Panturrilha (Máquina ou Degrau)</span>
-            <span class="exercise-sets">3 x 15</span>
+            <span class="exercise-name">4. Rosca Direta com Barra</span>
+            <span class="exercise-sets">3 x 10</span>
           </div>
-          <div class="exercise-desc">Suba na ponta dos pés, segure 1 segundo no topo e desça alongando.</div>
+          <div class="exercise-desc">Principal exercício de bíceps. Cotovelos colados ao corpo; suba sem balançar o tronco.</div>
           <div class="sets-tracker">
             <span class="set-check-label">Séries:</span>
             <div class="set-bubble" onclick="toggleSet(this)">1</div>
@@ -654,10 +658,10 @@
         <!-- Ex 5 -->
         <div class="exercise-item">
           <div class="exercise-header">
-            <span class="exercise-name">5. Prancha Abdominal</span>
-            <span class="exercise-sets">3 x 30 a 45s</span>
+            <span class="exercise-name">5. Rosca Martelo com Halteres</span>
+            <span class="exercise-sets">3 x 12</span>
           </div>
-          <div class="exercise-desc">Corpo alinhado em linha reta apoiado nos antebraços e pontas dos pés. Contraia o abdômen.</div>
+          <div class="exercise-desc">Palmas das mãos voltadas uma para a outra. Trabalha bíceps e antebraço.</div>
           <div class="sets-tracker">
             <span class="set-check-label">Séries:</span>
             <div class="set-bubble" onclick="toggleSet(this)">1</div>
@@ -674,11 +678,11 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">Treino C — Full Body & Postura</div>
-            <div class="card-subtitle">Estímulo Geral de Fim de Semana</div>
+            <div class="card-title">Treino C — Pernas & Abdômen</div>
+            <div class="card-subtitle">Quadríceps, posteriores, glúteos, panturrilha</div>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
-            <span class="tag-time">~45 min</span>
+            <span class="tag-time">~60 min</span>
             <button class="reset-btn" onclick="resetCheckboxes('treinoC')">Resetar</button>
           </div>
         </div>
@@ -686,41 +690,43 @@
         <!-- Ex 1 -->
         <div class="exercise-item">
           <div class="exercise-header">
-            <span class="exercise-name">1. Supino Inclinado com Halteres</span>
-            <span class="exercise-sets">3 x 10 a 12</span>
+            <span class="exercise-name">1. Agachamento no Smith (ou Goblet)</span>
+            <span class="exercise-sets">4 x 8 a 10</span>
           </div>
-          <div class="exercise-desc">Banco a 30° ou 45°. Foca na porção superior do peito e ombros.</div>
+          <div class="exercise-desc">Exercício principal das pernas. Desça até a coxa ficar paralela ao chão (ou o mais fundo que conseguir com boa postura) e suba empurrando pelos calcanhares.</div>
+          <div class="exercise-tips">💡 Mantenha o peito aberto e a coluna reta durante todo o movimento.</div>
           <div class="sets-tracker">
             <span class="set-check-label">Séries:</span>
             <div class="set-bubble" onclick="toggleSet(this)">1</div>
             <div class="set-bubble" onclick="toggleSet(this)">2</div>
             <div class="set-bubble" onclick="toggleSet(this)">3</div>
+            <div class="set-bubble" onclick="toggleSet(this)">4</div>
           </div>
         </div>
 
         <!-- Ex 2 -->
         <div class="exercise-item">
           <div class="exercise-header">
-            <span class="exercise-name">2. Remada Baixa na Polia (Triângulo)</span>
-            <span class="exercise-sets">3 x 10 a 12</span>
+            <span class="exercise-name">2. Leg Press 45°</span>
+            <span class="exercise-sets">4 x 10 a 12</span>
           </div>
-          <div class="exercise-desc">Puxe o triângulo contra o umbigo mantendo a coluna ereta.</div>
+          <div class="exercise-desc">Volume para coxas e glúteos. Desça até 90° e empurre sem travar os joelhos no topo.</div>
           <div class="sets-tracker">
             <span class="set-check-label">Séries:</span>
             <div class="set-bubble" onclick="toggleSet(this)">1</div>
             <div class="set-bubble" onclick="toggleSet(this)">2</div>
             <div class="set-bubble" onclick="toggleSet(this)">3</div>
+            <div class="set-bubble" onclick="toggleSet(this)">4</div>
           </div>
         </div>
 
         <!-- Ex 3 -->
         <div class="exercise-item">
           <div class="exercise-header">
-            <span class="exercise-name">3. Elevação Lateral com Halteres</span>
+            <span class="exercise-name">3. Cadeira Extensora</span>
             <span class="exercise-sets">3 x 12 a 15</span>
           </div>
-          <div class="exercise-desc">Levante os braços até a altura dos ombros. Dá largura e definição aos ombros.</div>
-          <div class="exercise-tips">💡 Cotovelos levemente flexionados, não use cargas pesadas demais que façam você roubar com o tronco.</div>
+          <div class="exercise-desc">Isolamento da frente da coxa (quadríceps). Suba firme e desça controlando.</div>
           <div class="sets-tracker">
             <span class="set-check-label">Séries:</span>
             <div class="set-bubble" onclick="toggleSet(this)">1</div>
@@ -732,10 +738,10 @@
         <!-- Ex 4 -->
         <div class="exercise-item">
           <div class="exercise-header">
-            <span class="exercise-name">4. Elevação Pélvica (ou Stiff leve)</span>
+            <span class="exercise-name">4. Mesa Flexora</span>
             <span class="exercise-sets">3 x 10 a 12</span>
           </div>
-          <div class="exercise-desc">Fortalece glúteos e protege a coluna lombar. Eleve o quadril contraindo no topo.</div>
+          <div class="exercise-desc">Parte de trás da coxa (posteriores). Puxe o rolo em direção ao glúteo.</div>
           <div class="sets-tracker">
             <span class="set-check-label">Séries:</span>
             <div class="set-bubble" onclick="toggleSet(this)">1</div>
@@ -747,7 +753,23 @@
         <!-- Ex 5 -->
         <div class="exercise-item">
           <div class="exercise-header">
-            <span class="exercise-name">5. Abdominal Infra (no colchonete)</span>
+            <span class="exercise-name">5. Elevação de Panturrilha</span>
+            <span class="exercise-sets">4 x 12 a 15</span>
+          </div>
+          <div class="exercise-desc">Suba na ponta dos pés, segure 1 segundo no topo e desça alongando.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+            <div class="set-bubble" onclick="toggleSet(this)">4</div>
+          </div>
+        </div>
+
+        <!-- Ex 6 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">6. Abdominal Infra (no colchonete)</span>
             <span class="exercise-sets">3 x 15</span>
           </div>
           <div class="exercise-desc">Mãos sob o quadril para apoio. Flexione e estenda os joelhos/pernas sem tocar o chão.</div>
@@ -762,42 +784,135 @@
       </div>
     </div>
 
+    <!-- ABA: TREINO D -->
+    <div id="treinoD" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Treino D — Ombros & Trapézio</div>
+            <div class="card-subtitle">Deltoides e parte superior das costas</div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span class="tag-time">~60 min</span>
+            <button class="reset-btn" onclick="resetCheckboxes('treinoD')">Resetar</button>
+          </div>
+        </div>
+
+        <!-- Ex 1 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">1. Desenvolvimento com Halteres</span>
+            <span class="exercise-sets">4 x 8 a 10</span>
+          </div>
+          <div class="exercise-desc">Exercício principal dos ombros. Sentado, empurre os halteres para cima e desça até a altura das orelhas.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+            <div class="set-bubble" onclick="toggleSet(this)">4</div>
+          </div>
+        </div>
+
+        <!-- Ex 2 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">2. Elevação Lateral com Halteres</span>
+            <span class="exercise-sets">4 x 12 a 15</span>
+          </div>
+          <div class="exercise-desc">Dá largura aos ombros. Levante os braços até a altura dos ombros.</div>
+          <div class="exercise-tips">💡 Cotovelos levemente flexionados e carga moderada, sem roubar com o tronco.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+            <div class="set-bubble" onclick="toggleSet(this)">4</div>
+          </div>
+        </div>
+
+        <!-- Ex 3 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">3. Crucifixo Inverso (Peck Deck invertido)</span>
+            <span class="exercise-sets">3 x 12 a 15</span>
+          </div>
+          <div class="exercise-desc">Parte de trás do ombro (deltoide posterior). Abra os braços para os lados com o tronco inclinado ou na máquina.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+        <!-- Ex 4 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">4. Encolhimento com Halteres</span>
+            <span class="exercise-sets">3 x 12</span>
+          </div>
+          <div class="exercise-desc">Trapézio. Suba os ombros em direção às orelhas, segure 1 segundo e desça devagar.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+        <!-- Ex 5 -->
+        <div class="exercise-item">
+          <div class="exercise-header">
+            <span class="exercise-name">5. Prancha Abdominal</span>
+            <span class="exercise-sets">3 x 30 a 45s</span>
+          </div>
+          <div class="exercise-desc">Corpo alinhado em linha reta, apoiado nos antebraços e pontas dos pés. Contraia o abdômen.</div>
+          <div class="sets-tracker">
+            <span class="set-check-label">Séries:</span>
+            <div class="set-bubble" onclick="toggleSet(this)">1</div>
+            <div class="set-bubble" onclick="toggleSet(this)">2</div>
+            <div class="set-bubble" onclick="toggleSet(this)">3</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
     <!-- ABA: CARDIO -->
     <div id="cardio" class="tab-content">
       <div class="card">
-        <div class="card-title">🏃 Guia Prático de Cardio (Sem Sofrimento)</div>
-        <div class="card-subtitle" style="margin-bottom: 12px;">Para quem não tem o hábito de correr</div>
+        <div class="card-title">🏃 Guia de Cardio (1x por semana, quarta)</div>
+        <div class="card-subtitle" style="margin-bottom: 12px;">Continuação da base aeróbica dos últimos 2 meses</div>
         <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 16px;">
-          Não tente correr direto no primeiro dia. Faça a progressão abaixo na esteira ou na rua em dias alternados (Terça e Sábado):
+          Faça a progressão abaixo, avançando só quando completar a etapa atual sem sofrer:
         </p>
 
         <div class="timeline-step">
           <div class="timeline-dot"></div>
-          <div class="timeline-title">Semanas 1 e 2: Base Aeróbica</div>
+          <div class="timeline-title">Semanas 1 e 2: Trote Intervalado</div>
           <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
-            • 5 min: Aquecimento (caminhada moderada ~5.0 km/h)<br>
-            • <strong>20 a 25 min: Caminhada rápida contínua (~5.8 a 6.3 km/h)</strong><br>
-            • 5 min: Desaquecimento lento
+            • 5 min: Caminhada leve (~5.0 km/h)<br>
+            • <strong>Bloco (repita 6x):</strong> 2 min de trote leve (~7.0 km/h) + 1 min de caminhada<br>
+            • 5 min: Caminhada final
           </div>
         </div>
 
         <div class="timeline-step">
           <div class="timeline-dot"></div>
-          <div class="timeline-title">Semanas 3 e 4: Introdução ao Trote</div>
+          <div class="timeline-title">Semanas 3 e 4: Trote Intervalado Maior</div>
           <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
             • 5 min: Caminhada leve<br>
-            • <strong>Bloco Intervalado (Repita 5x a 6x):</strong><br>
-            &nbsp;&nbsp;🏃 1 min de Trote leve (~7.0 a 7.5 km/h)<br>
-            &nbsp;&nbsp;🚶 2 min de Caminhada rápida para respirar (~5.8 km/h)<br>
+            • <strong>Bloco (repita 4x):</strong> 4 min de trote leve + 1 min de caminhada<br>
             • 5 min: Caminhada final
           </div>
         </div>
 
         <div class="timeline-step">
           <div class="timeline-dot" style="background: var(--accent);"></div>
-          <div class="timeline-title">Mês 2+: Corrida Leve Contínua</div>
+          <div class="timeline-title">Semana 5+: Trote Contínuo</div>
           <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
-            Aumentar progressivamente o tempo de trote contínuo (ex: 2 min trote x 1 min caminhada) até conseguir trotar 20 min direto.
+            Trote leve contínuo de 20 a 30 min, sem caminhada. Se precisar, use caminhada curta, mas tente aumentar o tempo de trote a cada semana.
           </div>
         </div>
       </div>
@@ -805,7 +920,7 @@
       <div class="card">
         <div class="card-title" style="margin-bottom: 6px;">💡 Dica do Teste da Fala</div>
         <p style="font-size: 0.82rem; color: #cbd5e1; line-height: 1.4;">
-          Na <strong>caminhada rápida</strong>, você deve conseguir falar frases completas, mas com a respiração mais acelerada. No <strong>trote leve</strong>, você só consegue falar 2 a 3 palavras por vez. Se não conseguir falar nada, diminua o ritmo!
+          No <strong>trote leve</strong>, você deve conseguir falar frases curtas, mas com a respiração acelerada. Se não conseguir falar nada, diminua o ritmo!
         </p>
       </div>
     </div>
@@ -816,23 +931,28 @@
         <div class="card-title" style="margin-bottom: 10px;">🔑 Regras para o Sucesso</div>
 
         <div style="margin-bottom: 12px;">
-          <strong style="color: var(--primary); font-size: 0.9rem;">1. Carga nas 2 primeiras semanas:</strong>
-          <p style="font-size: 0.82rem; color: #cbd5e1;">Coloque um peso onde você sinta o músculo trabalhar, mas que termine a série com a sensação de que conseguiria fazer mais 2 ou 3 repetições. Evite treinar até a falha agora para não ficar travado de dor.</p>
+          <strong style="color: var(--primary); font-size: 0.9rem;">1. Progressão de carga:</strong>
+          <p style="font-size: 0.82rem; color: #cbd5e1;">Quando completar todas as séries e repetições do topo da faixa (ex.: 4x10) com boa técnica, aumente a carga na próxima semana. Deixe sempre 1 a 2 repetições sobrando no fim da série; evite chegar à falha total.</p>
         </div>
 
         <div style="margin-bottom: 12px;">
-          <strong style="color: var(--primary); font-size: 0.9rem;">2. Como fazer o Bi-set (Treino A):</strong>
-          <p style="font-size: 0.82rem; color: #cbd5e1;">Faça a Rosca Direta de pé ou na polia e logo em seguida (sem descansar) faça o Tríceps Corda. Descanse 60 a 90 segundos só depois de terminar os dois.</p>
+          <strong style="color: var(--primary); font-size: 0.9rem;">2. Descanso entre séries:</strong>
+          <p style="font-size: 0.82rem; color: #cbd5e1;">Descanse 60 a 90 segundos entre as séries. Use os botões do cronômetro no rodapé.</p>
         </div>
 
         <div style="margin-bottom: 12px;">
           <strong style="color: var(--primary); font-size: 0.9rem;">3. Se perder um dia:</strong>
-          <p style="font-size: 0.82rem; color: #cbd5e1;">Não tente fazer 2 treinos no mesmo dia. Se perdeu a segunda, faça na terça e empurre a sequência. O importante é somar 3 treinos na semana.</p>
+          <p style="font-size: 0.82rem; color: #cbd5e1;">Não faça 2 treinos no mesmo dia. Encaixe o treino perdido no próximo dia livre (ex.: na quinta, no lugar do descanso) e siga a sequência. O importante é fazer 4 treinos na semana.</p>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <strong style="color: var(--primary); font-size: 0.9rem;">4. Hidratação:</strong>
+          <p style="font-size: 0.82rem; color: #cbd5e1;">Leve uma garrafinha de água de 500ml e beba pequenos goles entre as séries.</p>
         </div>
 
         <div>
-          <strong style="color: var(--primary); font-size: 0.9rem;">4. Hidratação:</strong>
-          <p style="font-size: 0.82rem; color: #cbd5e1;">Leve uma garrafinha de água de 500ml e beba pequenos goles entre as séries.</p>
+          <strong style="color: var(--primary); font-size: 0.9rem;">5. Descanso é treino:</strong>
+          <p style="font-size: 0.82rem; color: #cbd5e1;">O músculo cresce no descanso. Durma bem (7 a 9 horas) e coma proteína em todas as refeições.</p>
         </div>
       </div>
     </div>
@@ -892,11 +1012,11 @@
       document.querySelectorAll('.set-bubble').forEach((b, index) => {
         states.push(b.classList.contains('done'));
       });
-      localStorage.setItem('workout_sets_state', JSON.stringify(states));
+      localStorage.setItem('workout_sets_state_v2', JSON.stringify(states));
     }
 
     function loadState() {
-      const saved = localStorage.getItem('workout_sets_state');
+      const saved = localStorage.getItem('workout_sets_state_v2');
       if (saved) {
         try {
           const states = JSON.parse(saved);
